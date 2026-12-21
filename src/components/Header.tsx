@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import pspeIcon from "@/assets/pspe-icon.webp";
+import pspeLogo from "@/assets/pspe-logo.webp";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export default function Header() {
@@ -29,22 +29,24 @@ export default function Header() {
           : "bg-black border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <Image src={pspeIcon} alt="" className="h-9 w-9 shrink-0" priority />
-          <span className="whitespace-nowrap text-base font-bold uppercase tracking-wide text-white">
-            PSPE <span className="text-amber-500">Construction</span>
-          </span>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="PSPE Construction Solutions LLC, home">
+          <Image
+            src={pspeLogo}
+            alt="PSPE Construction Solutions LLC"
+            className="h-11 w-auto object-contain sm:h-14"
+            priority
+          />
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex">
+        <nav className="hidden items-center gap-3 lg:flex xl:gap-5">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`group relative py-1 text-sm font-medium uppercase tracking-wide transition-colors ${
+                className={`group relative whitespace-nowrap py-1 text-sm font-medium uppercase tracking-wide transition-colors ${
                   active ? "text-white" : "text-neutral-300 hover:text-white"
                 }`}
               >
@@ -62,13 +64,13 @@ export default function Header() {
         <div className="hidden lg:flex items-center gap-3">
           <a
             href={`tel:${SITE.phoneTel}`}
-            className="text-sm font-semibold text-neutral-200 hover:text-white"
+            className="whitespace-nowrap text-sm font-semibold text-neutral-200 hover:text-white"
           >
             {SITE.phoneDisplay}
           </a>
           <Link
             href="/contact"
-            className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-950 hover:bg-amber-400 transition-colors"
+            className="whitespace-nowrap rounded-md bg-amber-500 px-3 py-2 text-sm xl:px-4 font-semibold uppercase tracking-wide text-neutral-950 hover:bg-amber-400 transition-colors"
           >
             Request a Quote
           </Link>

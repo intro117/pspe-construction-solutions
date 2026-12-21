@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import CTABanner from "@/components/CTABanner";
 import PageHero from "@/components/PageHero";
@@ -39,6 +39,13 @@ const CATEGORIES = [
   },
 ];
 
+// Texto alternativo descriptivo para las fotos reales ya reemplazadas
+const ALT_BY_PHOTO = new Map<StaticImageData, string>([
+  [layoutFieldMarking2, "Two green cross-line laser levels projecting layout lines on a concrete floor at a job site"],
+  [layoutFieldMarking3, "Construction drawings on a table next to framed walls and exposed piping at a job site"],
+  [concreteScanning2, "Technician in a hard hat scanning a concrete wall with a handheld concrete scanner"],
+]);
+
 export default function GalleryPage() {
   return (
     <>
@@ -63,7 +70,7 @@ export default function GalleryPage() {
                     >
                       <Image
                         src={photo}
-                        alt={`${category.title} #${i + 1}`}
+                        alt={ALT_BY_PHOTO.get(photo) ?? `${category.title} #${i + 1}`}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                         sizes="(min-width: 640px) 33vw, 100vw"
