@@ -16,6 +16,7 @@ import coreDrilling3 from "@/assets/gallery/core-drilling-3.jpg";
 import completedOpenings1 from "@/assets/gallery/completed-openings-1.jpg";
 import completedOpenings2 from "@/assets/gallery/completed-openings-2.jpg";
 import completedOpenings3 from "@/assets/gallery/completed-openings-3.jpg";
+import completedOpenings4 from "@/assets/gallery/completed-openings-4.jpg";
 
 export const metadata: Metadata = {
   title: "Project Gallery",
@@ -35,7 +36,7 @@ const CATEGORIES = [
   { title: "Core Drilling", photos: [coreDrilling1, coreDrilling2, coreDrilling3] },
   {
     title: "Completed Openings / Job-Site Work",
-    photos: [completedOpenings1, completedOpenings2, null],
+    photos: [completedOpenings1, completedOpenings2, completedOpenings4],
   },
 ];
 
@@ -43,6 +44,7 @@ const CATEGORIES = [
 const ALT_BY_PHOTO = new Map<StaticImageData, string>([
   [layoutFieldMarking2, "Two green cross-line laser levels projecting layout lines on a concrete floor at a job site"],
   [layoutFieldMarking3, "Construction drawings on a table next to framed walls and exposed piping at a job site"],
+  [completedOpenings4, "Rectangular concrete opening cut with overlapping core drill holes, core drill rig at the bottom of the frame"],
   [concreteScanning2, "Technician in a hard hat scanning a concrete wall with a handheld concrete scanner"],
 ]);
 
