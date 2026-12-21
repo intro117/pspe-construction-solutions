@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import CTABanner from "@/components/CTABanner";
 import PageHero from "@/components/PageHero";
@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import layoutFieldMarking1 from "@/assets/gallery/layout-field-marking-1.jpg";
 import layoutFieldMarking2 from "@/assets/gallery/layout-field-marking-2.jpg";
 import layoutFieldMarking3 from "@/assets/gallery/layout-field-marking-3.jpg";
+import layoutFieldMarking4 from "@/assets/gallery/layout-field-marking-4.jpg";
 import concreteScanning1 from "@/assets/gallery/concrete-scanning-1.jpg";
 import concreteScanning2 from "@/assets/gallery/concrete-scanning-2.jpg";
 import concreteScanning4 from "@/assets/gallery/concrete-scanning-4.jpg";
@@ -26,7 +27,13 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   {
     title: "Layout / Field Marking",
-    photos: [layoutFieldMarking1, layoutFieldMarking2, layoutFieldMarking3, completedOpenings3],
+    photos: [
+      layoutFieldMarking1,
+      layoutFieldMarking2,
+      layoutFieldMarking3,
+      layoutFieldMarking4,
+      completedOpenings3,
+    ],
   },
   {
     title: "Concrete Scanning",
@@ -38,6 +45,14 @@ const CATEGORIES = [
     photos: [completedOpenings1, completedOpenings2, null],
   },
 ];
+
+// Texto alternativo propio para las fotos que ya lo tienen descriptivo
+const ALT_BY_PHOTO = new Map<StaticImageData, string>([
+  [
+    layoutFieldMarking4,
+    "Construction drawings on a table next to framed walls and exposed piping at a job site",
+  ],
+]);
 
 export default function GalleryPage() {
   return (
@@ -63,7 +78,7 @@ export default function GalleryPage() {
                     >
                       <Image
                         src={photo}
-                        alt={`${category.title} #${i + 1}`}
+                        alt={ALT_BY_PHOTO.get(photo) ?? `${category.title} #${i + 1}`}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                         sizes="(min-width: 640px) 33vw, 100vw"
