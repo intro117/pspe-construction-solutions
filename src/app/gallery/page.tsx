@@ -7,7 +7,6 @@ import Reveal from "@/components/Reveal";
 import layoutFieldMarking1 from "@/assets/gallery/layout-field-marking-1.jpg";
 import layoutFieldMarking2 from "@/assets/gallery/layout-field-marking-2.jpg";
 import layoutFieldMarking3 from "@/assets/gallery/layout-field-marking-3.jpg";
-import layoutFieldMarking4 from "@/assets/gallery/layout-field-marking-4.jpg";
 import concreteScanning1 from "@/assets/gallery/concrete-scanning-1.jpg";
 import concreteScanning2 from "@/assets/gallery/concrete-scanning-2.jpg";
 import concreteScanning4 from "@/assets/gallery/concrete-scanning-4.jpg";
@@ -27,13 +26,7 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   {
     title: "Layout / Field Marking",
-    photos: [
-      layoutFieldMarking1,
-      layoutFieldMarking2,
-      layoutFieldMarking3,
-      layoutFieldMarking4,
-      completedOpenings3,
-    ],
+    photos: [layoutFieldMarking1, layoutFieldMarking2, layoutFieldMarking3, completedOpenings3],
   },
   {
     title: "Concrete Scanning",
@@ -46,12 +39,11 @@ const CATEGORIES = [
   },
 ];
 
-// Texto alternativo propio para las fotos que ya lo tienen descriptivo
+// Texto alternativo descriptivo para las fotos reales ya reemplazadas
 const ALT_BY_PHOTO = new Map<StaticImageData, string>([
-  [
-    layoutFieldMarking4,
-    "Construction drawings on a table next to framed walls and exposed piping at a job site",
-  ],
+  [layoutFieldMarking2, "Two green cross-line laser levels projecting layout lines on a concrete floor at a job site"],
+  [layoutFieldMarking3, "Construction drawings on a table next to framed walls and exposed piping at a job site"],
+  [concreteScanning2, "Technician in a hard hat scanning a concrete wall with a handheld concrete scanner"],
 ]);
 
 export default function GalleryPage() {

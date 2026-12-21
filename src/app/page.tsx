@@ -18,7 +18,6 @@ const SERVICES = [
     href: "/services#layout",
     Icon: LayoutIcon,
     photo: homeLayout,
-    alt: "Two green cross-line laser levels projecting layout lines on a concrete floor at a job site",
   },
   {
     title: "Concrete Scanning",
@@ -27,7 +26,6 @@ const SERVICES = [
     href: "/services#scanning",
     Icon: ScanIcon,
     photo: homeScanning,
-    alt: "PSPE technician in a hard hat scanning a concrete wall with a handheld concrete scanner",
   },
   {
     title: "Core Drilling & Concrete Openings",
@@ -36,7 +34,6 @@ const SERVICES = [
     href: "/services#drilling",
     Icon: DrillIcon,
     photo: homeDrilling,
-    alt: "Core Drilling & Concrete Openings",
   },
 ];
 
@@ -123,7 +120,7 @@ export default function Home() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-neutral-800">
                   <Image
                     src={service.photo}
-                    alt={service.alt}
+                    alt={service.title}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(min-width: 640px) 33vw, 100vw"
